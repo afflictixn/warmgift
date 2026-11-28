@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "run_id": "fixture-rowing",
+  "subject": {
+    "display_name": "Alex Marlowe",
+    "headline": "Staff Engineer at Examplecorp",
+    "linkedin_url": "https://www.linkedin.com/in/alex-marlowe-ex"
+  },
+  "interests": [
+    {
+      "rank": 1,
+      "name": "Rowing",
+      "niche_detail": "Rowed in the college 2nd VIII at Example University, 2014-17",
+      "category": "sport",
+      "score": 0.91,
+      "confidence": "high",
+      "evidence": [
+        {
+          "source": "uni_web",
+          "url": "https://boatclub.example.edu/crews/2016",
+          "quote": "2nd VIII: ... 5 seat A. Marlowe ...",
+          "era": "uni",
+          "observed_at": "2016-03-01",
+          "identity_verified": true
+        },
+        {
+          "source": "x",
+          "url": "https://x.example.com/alexm/status/1",
+          "quote": "Reposted: Head of the River results thread",
+          "era": "current",
+          "observed_at": "2026-10-02",
+          "identity_verified": true
+        }
+      ],
+      "motifs": [
+        "oar blade",
+        "racing shell",
+        "blade stripes"
+      ],
+      "reference_images": [
+        {
+          "local_path": "refs/516c143b060d-oar-blade.png",
+          "sha256": "516c143b060d3456c2d3c9a5adbd9ccd5080178c5469083ac7a273c4d91efa3a",
+          "image_url": "https://images.example.com/516c143b060d-oar-blade.png",
+          "page_url": "https://boatclub.example.edu/about",
+          "depicts": "Club oar blade, navy with a single white stripe",
+          "motif": "oar blade",
+          "role": "object",
+          "width": 320,
+          "height": 160,
+          "mime": "image/png"
+        },
+        {
+          "local_path": "refs/9db6ac96be60-stripes.png",
+          "sha256": "9db6ac96be605633131bec3e7843e7882322d01fc7a8cd0eb6fbdd14a919b2e8",
+          "image_url": "https://images.example.com/9db6ac96be60-stripes.png",
+          "page_url": "https://boatclub.example.edu/kit",
+          "depicts": "Club stripe colours, navy and white",
+          "motif": "blade stripes",
+          "role": "pattern",
+          "width": 200,
+          "height": 200,
+          "mime": "image/png"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Mechanical keyboards",
+      "niche_detail": "Follows 14 keyboard builders; posts about lubing switches",
+      "category": "science_tech",
+      "score": 0.74,
+      "confidence": "medium",
+      "evidence": [
+        {
+          "source": "x",
+          "url": "https://x.example.com/alexm/status/2",
+          "quote": "finally lubed the tactiles, worth it",
+          "era": "current",
+          "observed_at": "2026-09-14",
+          "identity_verified": true
+        }
+      ],
+      "motifs": [
+        "keycap",
+        "switch"
+      ],
+      "reference_images": []
+    },
+    {
+      "rank": 3,
+      "name": "Sourdough baking",
+      "niche_detail": "Posts loaf crumb shots most weekends",
+      "category": "food_drink",
+      "score": 0.62,
+      "confidence": "medium",
+      "evidence": [
+        {
+          "source": "x",
+          "url": "https://x.example.com/alexm/status/3",
+          "quote": "day 3 of the new starter",
+          "era": "current",
+          "observed_at": "2026-08-30",
+          "identity_verified": true
+        }
+      ],
+      "motifs": [
+        "bread lame",
+        "proofing basket"
+      ],
+      "reference_images": []
+    },
+    {
+      "rank": 4,
+      "name": "Chess",
+      "niche_detail": "Member of Example University chess society 2014-15",
+      "category": "games",
+      "score": 0.48,
+      "confidence": "low",
+      "evidence": [
+        {
+          "source": "uni_web",
+          "url": "https://chess.example.edu/members-2014",
+          "quote": "Freshers: ... Alex Marlowe ...",
+          "era": "uni",
+          "observed_at": "2014-10-10",
+          "identity_verified": true
+        }
+      ],
+      "motifs": [
+        "knight piece"
+      ],
+      "reference_images": []
+    },
+    {
+      "rank": 5,
+      "name": "Trail running",
+      "niche_detail": "Shares parkrun-style weekend results",
+      "category": "outdoors",
+      "score": 0.41,
+      "confidence": "low",
+      "evidence": [
+        {
+          "source": "x",
+          "url": "https://x.example.com/alexm/status/5",
+          "quote": "PB on the hill loop this morning",
+          "era": "current",
+          "observed_at": "2026-07-19",
+          "identity_verified": true
+        }
+      ],
+      "motifs": [
+        "trail shoe",
+        "contour map"
+      ],
+      "reference_images": []
+    }
+  ],
+  "shortfall_reason": null,
+  "milestones": [
+    {
+      "kind": "work_anniversary",
+      "org": "Examplecorp",
+      "date": "2027-01-15",
+      "years": 5
+    }
+  ],
+  "generated_at": "2026-11-28T12:00:00Z"
+}

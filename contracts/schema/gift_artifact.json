@@ -1,0 +1,77 @@
+{
+  "additionalProperties": false,
+  "description": "maker output, for the CLI/UI to display.",
+  "properties": {
+    "backend": {
+      "enum": [
+        "computer_use",
+        "openscad"
+      ],
+      "title": "Backend",
+      "type": "string"
+    },
+    "build_log_path": {
+      "title": "Build Log Path",
+      "type": "string"
+    },
+    "concept": {
+      "description": "One paragraph: what the object is and why it fits.",
+      "minLength": 1,
+      "title": "Concept",
+      "type": "string"
+    },
+    "interest_rank": {
+      "anyOf": [
+        {
+          "maximum": 5,
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "None when the gift is milestone-based.",
+      "title": "Interest Rank"
+    },
+    "render_paths": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Render Paths",
+      "type": "array"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "spec": {
+      "additionalProperties": true,
+      "description": "Owned by maker; opaque to everyone else.",
+      "title": "Spec",
+      "type": "object"
+    },
+    "stl_path": {
+      "title": "Stl Path",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "concept",
+    "spec",
+    "stl_path",
+    "backend",
+    "build_log_path"
+  ],
+  "title": "GiftArtifact",
+  "type": "object"
+}

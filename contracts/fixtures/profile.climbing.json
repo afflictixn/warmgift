@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "run_id": "fixture-climbing",
+  "subject": {
+    "display_name": "Priya Okafor",
+    "headline": "ML Researcher at Sample Labs",
+    "linkedin_url": "https://www.linkedin.com/in/priya-okafor-ex"
+  },
+  "interests": [
+    {
+      "rank": 1,
+      "name": "Bouldering",
+      "niche_detail": "Ran the uni climbing society's bouldering league, 2018-19",
+      "category": "sport",
+      "score": 0.88,
+      "confidence": "high",
+      "evidence": [
+        {
+          "source": "uni_web",
+          "url": "https://climbing.example.edu/committee",
+          "quote": "Bouldering League Officer: Priya Okafor",
+          "era": "uni",
+          "observed_at": "2018-09-20",
+          "identity_verified": true
+        },
+        {
+          "source": "x",
+          "url": "https://x.example.com/priyao/status/11",
+          "quote": "V5 finally went down",
+          "era": "current",
+          "observed_at": "2026-11-01",
+          "identity_verified": true
+        }
+      ],
+      "motifs": [
+        "climbing hold",
+        "chalk bag"
+      ],
+      "reference_images": [
+        {
+          "local_path": "refs/51117a638815-climbing-hold.png",
+          "sha256": "51117a63881566b07c9bc64acff6bc3f5f396e44b7608e7c825d593e22169ce8",
+          "image_url": "https://images.example.com/51117a638815-climbing-hold.png",
+          "page_url": "https://climbing.example.edu/gallery",
+          "depicts": "A single orange sloper hold",
+          "motif": "climbing hold",
+          "role": "object",
+          "width": 240,
+          "height": 240,
+          "mime": "image/png"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Film photography",
+      "niche_detail": "Shoots 35mm, follows darkroom accounts",
+      "category": "craft",
+      "score": 0.7,
+      "confidence": "medium",
+      "evidence": [
+        {
+          "source": "x",
+          "url": "https://x.example.com/priyao/status/12",
+          "quote": "first roll of Portra back from the lab",
+          "era": "current",
+          "observed_at": "2026-06-05",
+          "identity_verified": true
+        }
+      ],
+      "motifs": [
+        "film canister",
+        "rangefinder camera"
+      ],
+      "reference_images": []
+    },
+    {
+      "rank": 3,
+      "name": "Go (board game)",
+      "niche_detail": "Example University Go club, 2017-19",
+      "category": "games",
+      "score": 0.6,
+      "confidence": "medium",
+      "evidence": [
+        {
+          "source": "uni_web",
+          "url": "https://go.example.edu/results",
+          "quote": "Okafor P. (3k) beat ...",
+          "era": "uni",
+          "observed_at": "2018-02-11",
+          "identity_verified": true
+        }
+      ],
+      "motifs": [
+        "go stone",
+        "goban"
+      ],
+      "reference_images": []
+    },
+    {
+      "rank": 4,
+      "name": "Houseplants",
+      "niche_detail": "Posts about propagating pothos",
+      "category": "other",
+      "score": 0.44,
+      "confidence": "low",
+      "evidence": [
+        {
+          "source": "x",
+          "url": "https://x.example.com/priyao/status/14",
+          "quote": "propagation station update",
+          "era": "current",
+          "observed_at": "2026-05-22",
+          "identity_verified": true
+        }
+      ],
+      "motifs": [
+        "plant pot",
+        "leaf"
+      ],
+      "reference_images": []
+    },
+    {
+      "rank": 5,
+      "name": "Jazz piano",
+      "niche_detail": "Played in the uni jazz society big band, 2017",
+      "category": "music",
+      "score": 0.39,
+      "confidence": "low",
+      "evidence": [
+        {
+          "source": "uni_web",
+          "url": "https://jazz.example.edu/2017-concert",
+          "quote": "Piano: P. Okafor",
+          "era": "uni",
+          "observed_at": "2017-05-30",
+          "identity_verified": true
+        }
+      ],
+      "motifs": [
+        "piano keys"
+      ],
+      "reference_images": []
+    }
+  ],
+  "shortfall_reason": null,
+  "milestones": [],
+  "generated_at": "2026-11-28T12:00:00Z"
+}

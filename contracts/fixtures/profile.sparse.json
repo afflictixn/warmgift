@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "run_id": "fixture-sparse",
+  "subject": {
+    "display_name": "Sam Ellery",
+    "headline": "Product Manager",
+    "linkedin_url": "https://www.linkedin.com/in/sam-ellery-ex"
+  },
+  "interests": [
+    {
+      "rank": 1,
+      "name": "Cycling",
+      "niche_detail": "Follows several cycling clubs on X",
+      "category": "sport",
+      "score": 0.35,
+      "confidence": "low",
+      "evidence": [
+        {
+          "source": "x",
+          "url": "https://x.example.com/samellery/following",
+          "quote": "follows @exampleCC, @gravelexample",
+          "era": "current",
+          "observed_at": null,
+          "identity_verified": true
+        }
+      ],
+      "motifs": [
+        "bike chainring"
+      ],
+      "reference_images": []
+    },
+    {
+      "rank": 2,
+      "name": "Board games",
+      "niche_detail": "Possible member of a uni board-game society (unverified)",
+      "category": "games",
+      "score": 0.22,
+      "confidence": "low",
+      "evidence": [
+        {
+          "source": "uni_web",
+          "url": "https://boardgames.example.edu/2015",
+          "quote": "S. Ellery",
+          "era": "uni",
+          "observed_at": "2015-01-01",
+          "identity_verified": false
+        }
+      ],
+      "motifs": [
+        "meeple"
+      ],
+      "reference_images": []
+    }
+  ],
+  "shortfall_reason": "No public X posts; one university match could not be verified.",
+  "milestones": [],
+  "generated_at": "2026-11-28T12:00:00Z"
+}

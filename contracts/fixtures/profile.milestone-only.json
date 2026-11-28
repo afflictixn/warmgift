@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "run_id": "fixture-milestone-only",
+  "subject": {
+    "display_name": "Jordan Reyes",
+    "headline": "Head of Sales at Demo GmbH",
+    "linkedin_url": "https://www.linkedin.com/in/jordan-reyes-ex"
+  },
+  "interests": [
+    {
+      "rank": 1,
+      "name": "Coffee",
+      "niche_detail": "Liked a few posts about espresso",
+      "category": "food_drink",
+      "score": 0.18,
+      "confidence": "low",
+      "evidence": [
+        {
+          "source": "x",
+          "url": "https://x.example.com/jreyes/likes",
+          "quote": "liked: dialing in a new grinder",
+          "era": "current",
+          "observed_at": "2026-10-10",
+          "identity_verified": true
+        }
+      ],
+      "motifs": [
+        "espresso cup"
+      ],
+      "reference_images": []
+    }
+  ],
+  "shortfall_reason": "Private X account and no university activity found.",
+  "milestones": [
+    {
+      "kind": "work_anniversary",
+      "org": "Demo GmbH",
+      "date": "2026-12-03",
+      "years": 10
+    }
+  ],
+  "generated_at": "2026-11-28T12:00:00Z"
+}

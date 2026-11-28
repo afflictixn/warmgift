@@ -1,0 +1,384 @@
+{
+  "$defs": {
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "One public observation that supports an interest.",
+      "properties": {
+        "era": {
+          "enum": [
+            "uni",
+            "current"
+          ],
+          "title": "Era",
+          "type": "string"
+        },
+        "identity_verified": {
+          "description": "True when name + school/handle + years matched the subject.",
+          "title": "Identity Verified",
+          "type": "boolean"
+        },
+        "observed_at": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed At"
+        },
+        "quote": {
+          "description": "Short excerpt that supports the claim.",
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "linkedin",
+            "uni_web",
+            "x"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "url",
+        "quote",
+        "era",
+        "identity_verified"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Interest": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": [
+            "sport",
+            "outdoors",
+            "craft",
+            "music",
+            "games",
+            "collecting",
+            "science_tech",
+            "food_drink",
+            "other"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "title": "Confidence",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "motifs": {
+          "description": "Physical things the maker can model, e.g. 'oar blade', 'racing shell'.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Motifs",
+          "type": "array"
+        },
+        "name": {
+          "examples": [
+            "Rowing"
+          ],
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "niche_detail": {
+          "examples": [
+            "Rowed in college 2nd VIII, Durham, 2014-17"
+          ],
+          "minLength": 1,
+          "title": "Niche Detail",
+          "type": "string"
+        },
+        "rank": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Rank",
+          "type": "integer"
+        },
+        "reference_images": {
+          "description": "Best first. Optional.",
+          "items": {
+            "$ref": "#/$defs/ReferenceImage"
+          },
+          "maxItems": 3,
+          "title": "Reference Images",
+          "type": "array"
+        },
+        "score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "rank",
+        "name",
+        "niche_detail",
+        "category",
+        "score",
+        "confidence",
+        "evidence"
+      ],
+      "title": "Interest",
+      "type": "object"
+    },
+    "Milestone": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "work_anniversary",
+            "graduation_anniversary"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "org": {
+          "minLength": 1,
+          "title": "Org",
+          "type": "string"
+        },
+        "years": {
+          "minimum": 1,
+          "title": "Years",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "org",
+        "date",
+        "years"
+      ],
+      "title": "Milestone",
+      "type": "object"
+    },
+    "ReferenceImage": {
+      "additionalProperties": false,
+      "description": "A downloaded reference image the maker may show its CAD agent.\n\nresearch downloads the file; maker only ever reads `local_path`.",
+      "properties": {
+        "depicts": {
+          "minLength": 1,
+          "title": "Depicts",
+          "type": "string"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "integer"
+        },
+        "image_url": {
+          "description": "Where the file was downloaded from.",
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Image Url",
+          "type": "string"
+        },
+        "local_path": {
+          "description": "Path relative to the directory holding profile.json, e.g. refs/<sha256>.png",
+          "title": "Local Path",
+          "type": "string"
+        },
+        "mime": {
+          "enum": [
+            "image/png",
+            "image/jpeg",
+            "image/webp"
+          ],
+          "title": "Mime",
+          "type": "string"
+        },
+        "motif": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Which entry of Interest.motifs this illustrates.",
+          "title": "Motif"
+        },
+        "page_url": {
+          "description": "Page it was found on, kept for attribution.",
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Page Url",
+          "type": "string"
+        },
+        "role": {
+          "description": "object: model this shape; pattern: colours/stripes to emboss; insignia: crest or emblem (inspire, never trace); scene: mood only.",
+          "enum": [
+            "object",
+            "pattern",
+            "insignia",
+            "scene"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "local_path",
+        "sha256",
+        "image_url",
+        "page_url",
+        "depicts",
+        "role",
+        "width",
+        "height",
+        "mime"
+      ],
+      "title": "ReferenceImage",
+      "type": "object"
+    },
+    "Subject": {
+      "additionalProperties": false,
+      "properties": {
+        "display_name": {
+          "minLength": 1,
+          "title": "Display Name",
+          "type": "string"
+        },
+        "headline": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Headline"
+        },
+        "linkedin_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Linkedin Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "display_name",
+        "linkedin_url"
+      ],
+      "title": "Subject",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "research -> maker handoff.",
+  "properties": {
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "interests": {
+      "items": {
+        "$ref": "#/$defs/Interest"
+      },
+      "maxItems": 5,
+      "minItems": 1,
+      "title": "Interests",
+      "type": "array"
+    },
+    "milestones": {
+      "items": {
+        "$ref": "#/$defs/Milestone"
+      },
+      "title": "Milestones",
+      "type": "array"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "shortfall_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Required when fewer than 5 interests were found.",
+      "title": "Shortfall Reason"
+    },
+    "subject": {
+      "$ref": "#/$defs/Subject"
+    }
+  },
+  "required": [
+    "run_id",
+    "subject",
+    "interests",
+    "generated_at"
+  ],
+  "title": "InterestProfile",
+  "type": "object"
+}
