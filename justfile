@@ -19,4 +19,4 @@ lint:
 
 # Offline end-to-end run from a fixture profile
 demo fixture="rowing":
-    uv run warmgift run https://www.linkedin.com/in/example --fixture {{fixture}}
+    uv run warmgift run https://www.linkedin.com/in/example --fixture {{fixture}} --maker-dry-run

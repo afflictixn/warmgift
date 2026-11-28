@@ -1,0 +1,20 @@
+[project]
+name = "warmgift-app"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["warmgift-contracts", "warmgift-research", "warmgift-maker"]
+
+[project.scripts]
+warmgift = "warmgift_app.cli:main"
+
+[tool.uv.sources]
+warmgift-contracts = { workspace = true }
+warmgift-research = { workspace = true }
+warmgift-maker = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/warmgift_app"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
