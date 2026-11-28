@@ -24,5 +24,7 @@ def test_fixture_run_copies_profile_and_refs(tmp_path):
             assert (out.parent / ref.local_path).is_file()
 
 
-def test_live_not_implemented(tmp_path):
-    assert main(["https://www.linkedin.com/in/example", "--out", str(tmp_path / "p.json")]) == 2
+def test_help_lists_live_flags(capsys):
+    with pytest.raises(SystemExit):
+        main(["--help"])
+    assert "--skip-uni" in capsys.readouterr().out
