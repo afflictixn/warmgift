@@ -1,4 +1,7 @@
-"""`warmgift-research <linkedin_url> [--x-handle H] --out runs/<id>/profile.json [--fixture NAME]`."""
+"""CLI entry point.
+
+`warmgift-research <linkedin_url> [--x-handle H] --out runs/<id>/profile.json [--fixture NAME]`
+"""
 
 from __future__ import annotations
 

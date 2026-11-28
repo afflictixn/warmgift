@@ -17,12 +17,17 @@ def build_parser() -> argparse.ArgumentParser:
     b = sub.add_parser("build", help="Design and build a gift from a profile.json")
     b.add_argument("profile", type=Path, help="Path to profile.json (contracts 1.0)")
     b.add_argument(
-        "--ref-image", type=Path, action="append", default=[],
+        "--ref-image",
+        type=Path,
+        action="append",
+        default=[],
         help="Extra local reference image (repeatable)",
     )
     b.add_argument("--out", type=Path, required=True, help="Output dir, runs/<id>/gift/")
     b.add_argument(
-        "--backend", choices=["computer_use", "openscad"], default="computer_use",
+        "--backend",
+        choices=["computer_use", "openscad"],
+        default="computer_use",
         help="CAD backend (openscad is the always-works fallback)",
     )
     b.add_argument("--dry-run", action="store_true", help="Validate inputs and stop")

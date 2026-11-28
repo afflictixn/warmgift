@@ -12,8 +12,10 @@ FIXTURES_DIR = Path(__file__).resolve().parent.parent / "fixtures"
 
 
 def fixture_names() -> list[str]:
-    return sorted(p.name.removeprefix("profile.").removesuffix(".json")
-                  for p in FIXTURES_DIR.glob("profile.*.json"))
+    return sorted(
+        p.name.removeprefix("profile.").removesuffix(".json")
+        for p in FIXTURES_DIR.glob("profile.*.json")
+    )
 
 
 def fixture_path(name: str) -> Path:

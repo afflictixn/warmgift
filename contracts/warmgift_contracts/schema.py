@@ -44,8 +44,7 @@ class ReferenceImage(_Model):
     """
 
     local_path: str = Field(
-        description="Path relative to the directory holding profile.json, "
-        "e.g. refs/<sha256>.png"
+        description="Path relative to the directory holding profile.json, e.g. refs/<sha256>.png"
     )
     sha256: Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
     image_url: HttpUrl = Field(description="Where the file was downloaded from.")
@@ -79,9 +78,7 @@ Category = Literal[
 class Interest(_Model):
     rank: Annotated[int, Field(ge=1, le=MAX_INTERESTS)]
     name: str = Field(min_length=1, examples=["Rowing"])
-    niche_detail: str = Field(
-        min_length=1, examples=["Rowed in college 2nd VIII, Durham, 2014-17"]
-    )
+    niche_detail: str = Field(min_length=1, examples=["Rowed in college 2nd VIII, Durham, 2014-17"])
     category: Category
     score: Annotated[float, Field(ge=0.0, le=1.0)]
     confidence: Literal["high", "medium", "low"]

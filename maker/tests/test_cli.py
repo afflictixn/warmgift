@@ -24,8 +24,20 @@ def test_dry_run_with_manual_ref(tmp_path):
     copy_fixture("sparse", out)
     img = tmp_path / "mine.png"
     img.write_bytes(b"\x89PNG\r\n")
-    assert main(["build", str(out), "--ref-image", str(img), "--out", str(tmp_path / "gift"),
-                 "--dry-run"]) == 0
+    assert (
+        main(
+            [
+                "build",
+                str(out),
+                "--ref-image",
+                str(img),
+                "--out",
+                str(tmp_path / "gift"),
+                "--dry-run",
+            ]
+        )
+        == 0
+    )
     assert len(load_inputs(out, [img]).refs) == 1
 
 
