@@ -1,0 +1,29 @@
+[project]
+name = "warmgift"
+version = "0.1.0"
+description = "LinkedIn URL -> 5 ranked niche interests -> a 3D-printable gift designed by a computer-use agent"
+requires-python = ">=3.12"
+dependencies = ["warmgift-contracts", "warmgift-research", "warmgift-maker", "warmgift-app"]
+
+[tool.uv.workspace]
+members = ["contracts", "research", "maker", "app"]
+
+[tool.uv.sources]
+warmgift-contracts = { workspace = true }
+warmgift-research = { workspace = true }
+warmgift-maker = { workspace = true }
+warmgift-app = { workspace = true }
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6", "pillow>=10"]
+
+[tool.pytest.ini_options]
+testpaths = ["contracts/tests", "research/tests", "maker/tests", "app/tests"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
